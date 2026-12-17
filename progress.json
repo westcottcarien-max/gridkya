@@ -13,6 +13,17 @@
   "updates": [
     {
       "date": "2026-12-17",
+      "title": "All six roles tested against the server; privacy tightened",
+      "items": [
+        "Each role signs in to a real server, opens its screens with nothing refused, and receives only what it may see",
+        "Contractors now receive only their own job information – no community pages, chats, meetings, documents or residents’ records",
+        "An occupant no longer receives the owner’s levy account or debit order details",
+        "Trustees no longer receive owners’ bank mandates or fingerprint records",
+        "The Vote tile is no longer shown to tenants; a proxy they hold still appears on the meeting"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Reminders and notices reach the right people, once",
       "items": [
         "Owners with a unit still to vote are reminded two days before voting closes",
