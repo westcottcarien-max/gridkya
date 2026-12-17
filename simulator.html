@@ -1268,7 +1268,29 @@ const STORIES = [
     ],
   },
   {
-    id: 'reminders', title: 'NEW · Reminders: a vote is closing', blurb: 'The managing agent’s reminders go only to the owners who still have a unit to vote for.',
+    id: 'money', title: 'NEW · Money to the cent: interest and special levies', blurb: 'Interest only on what is already overdue, and a special levy whose shares add up to exactly the amount approved.',
+    devices: [{ id: 'lap', role: 'agent' }],
+    reset: true,
+    chapters: [
+      ['Interest on arrears only', async () => {
+        const lap = A('lap');
+        await lap.go('finance/levies');
+        await lap.click({ text: 'Interest on arrears' });
+        await say('lap', 'Interest is worked out on what was already overdue when the month began. A bill that is not yet due is never charged interest.');
+      }],
+      ['A special levy that adds up', async () => {
+        const lap = A('lap');
+        await lap.click({ text: 'Special levies' });
+        await lap.click({ text: 'New special levy' });
+        await lap.fill('What is it for?', 'Solar lighting for common paths');
+        await lap.fill('Total amount (R)', '48000');
+        await lap.click({ text: 'Save draft' });
+        await say('lap', 'Each unit’s share follows its participation quota, and the shares add up to the amount approved, to the cent.');
+      }],
+    ],
+  },
+  {
+    id: 'reminders', title: 'Reminders: a vote is closing', blurb: 'The managing agent’s reminders go only to the owners who still have a unit to vote for.',
     devices: [{ id: 'lap', role: 'agent' }, { id: 'ph', role: 'owner' }],
     reset: true,
     chapters: [
