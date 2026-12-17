@@ -1391,7 +1391,12 @@ const STORIES = [
         await ph.go('community/bookings');
         await say('ph', 'The clubhouse, braai area, pool deck and tennis court are booked here.');
         await ph.go('community/market');
-        await say('ph', 'And a marketplace for the neighbours, without sharing phone numbers.');
+        await say('ph', 'And a marketplace for the neighbours. In live use, “Message” would open WhatsApp; here nothing is sent.');
+      }],
+      ['Safety, honestly labelled', async () => {
+        const ph = A('ph');
+        await ph.go('security/panic');
+        await say('ph', 'The emergency button says plainly that no one is alerted in this demonstration, and which numbers to phone.');
       }],
     ],
   },
