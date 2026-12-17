@@ -691,11 +691,12 @@ const STORIES = [
         await ct.fill(/Amount incl\. VAT/, '4850');
         await ct.click('Send invoice');
         await lap.go('finance/payables');
-        await say('lap', 'It lands in the agent’s payables. Approve, tick, and release the EFT batch. The books update on their own.');
+        await say('lap', 'It lands in the agent’s payables. Approve it, add it to a payment batch, pay at the bank, then record the payment. The books update on their own.');
         await lap.click('Approve', { timeout: 2500 });
         await lap.click('Approve', { timeout: 1500 });
         await lap.tick('input.pick');
-        await lap.click(/Release EFT batch/, { twice: true });
+        await lap.click(/Make payment batch/);
+        await lap.click(/Record as paid/, { twice: true });
         await say(null, 'From a dripping ceiling to a paid invoice in minutes, with a full record at every step.');
       }],
     ],
@@ -1015,7 +1016,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'twocomplex', title: 'NEW · One person, two complexes', blurb: 'An owner with a flat in a second complex switches between them. Each shows only its own accounts, people and messages.',
+    id: 'twocomplex', title: 'One person, two complexes', blurb: 'An owner with a flat in a second complex switches between them. Each shows only its own accounts, people and messages.',
     devices: [{ id: 'ph', role: 'owner' }],
     reset: true,
     chapters: [
@@ -1037,6 +1038,50 @@ const STORIES = [
         await ph.click({ css: '.cap-chip, .capacity-switch, button.bn-link', text: /./ });
         await ph.click({ text: /^Owner(?! ·)/ });
         await say('ph', 'Back to Acacia Gardens. The managing agent links a person to a further complex by their cellphone number, after confirming it is the same person.');
+      }],
+    ],
+  },
+  {
+    id: 'repairs2', title: 'NEW · Repairs: accept, delay, message, trustee approval', blurb: 'The contractor accepts and reports a delay, the tenant sees it and replies, and a big quote goes to the trustees before any order is placed.',
+    devices: [{ id: 'ph', role: 'tenant' }, { id: 'lap', role: 'office' }, { id: 'ct', role: 'contractor' }],
+    reset: true,
+    chapters: [
+      ['The contractor accepts', async () => {
+        const ct = A('ct');
+        await ct.go('contractor/jobs/tkt_1');
+        await say('ct', 'The plumber is offered the job and accepts it, with the time they expect to be there.');
+        await ct.click('Accept job');
+      }],
+      ['A delay is reported', async () => {
+        const ct = A('ct');
+        await say('ct', 'A part is out of stock. The contractor says so here, and the residents and the managing agent are told at once.');
+        await ct.fill('What is causing the delay?', 'Waiting for a new valve from the supplier');
+        await ct.click('Report delay');
+      }],
+      ['The tenant sees it and replies', async () => {
+        const ph = A('ph');
+        await ph.go('maintenance/tkt_1');
+        await say('ph', 'Thandi sees who is coming, the delay and the history, and replies privately on the repair itself.');
+        await ph.fill('Your message', 'Thanks. I am home all day tomorrow.');
+        await ph.click('Send message');
+      }],
+      ['A big quote goes to the trustees', async () => {
+        const lap = A('lap');
+        await lap.go('maintenance/tkt_2');
+        await lap.click('Capture a quote');
+        await lap.fill(/Amount incl\. VAT/, '8000');
+        await lap.fill('Scope', 'Replace the whole pool gate');
+        await lap.click('Save');
+        await say('lap', 'This scheme’s rule: quotes above R5 000 need a trustee. The managing agent cannot skip it.');
+        await lap.click('Ask trustees');
+      }],
+      ['The trustee decides', async () => {
+        const ph = A('ph');
+        await ph.swap('trustee');
+        await ph.go('maintenance');
+        await say('ph', 'Ravi, a trustee, sees every repair and what it costs, and approves the quote with one tap.');
+        await ph.click('Approve');
+        await say(null, 'Only then can the purchase order be issued.');
       }],
     ],
   },

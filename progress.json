@@ -13,6 +13,18 @@
   "updates": [
     {
       "date": "2026-12-17",
+      "title": "Repairs: one record from report to payment",
+      "items": [
+        "Contractors accept or decline a job, give an expected time and report delays; quote requests now reach them on a server too",
+        "Residents and owners see who is coming, when and why it is late, message about the repair, confirm it or send it back with a reason",
+        "Owners are told when their tenant reports a repair in their unit",
+        "A contractor can finish work but can no longer sign it off, change its history or decide their own quote",
+        "Quotes above the scheme’s spending limit need trustee approval before a purchase order; trustees get a view of every repair and its cost",
+        "Paying an invoice is now separate, honest steps: approved, in a payment batch, recorded as paid, confirmed on the bank statement. GridKya does not move money itself"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Safer records and one person in several complexes",
       "items": [
         "Each complex’s notices, broadcasts, signature requests, gate passes and tenant lists now only reach that complex’s own people",
