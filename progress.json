@@ -12,6 +12,13 @@
   ],
   "updates": [
     {
+      "date": "2026-12-17",
+      "title": "New GridKya logo",
+      "items": [
+        "The new gold and silver GridKya logo replaces the old one in the app, the phone and browser icons, the link preview, this simulator and the capability documents"
+      ]
+    },
+    {
       "date": "2026-11-25",
       "title": "Everything needed to run a complex – working for real",
       "items": [
