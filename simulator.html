@@ -981,7 +981,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'monthend', title: 'NEW · Month-end: levy run, meter billing, clearance and taking on a complex', blurb: 'The managing agent bills every unit in one step, bills water from meter readings, issues a levy clearance certificate and imports a complex from a spreadsheet.',
+    id: 'monthend', title: 'Month-end: levy run, meter billing, clearance and taking on a complex', blurb: 'The managing agent bills every unit in one step, bills water from meter readings, issues a levy clearance certificate and imports a complex from a spreadsheet.',
     devices: [{ id: 'lap', role: 'agent' }, { id: 'ph', role: 'owner' }],
     reset: true,
     chapters: [
@@ -1011,6 +1011,32 @@ const STORIES = [
         await lap.go('people/import');
         await say('lap', 'Taking on a complex? Download the template, fill it from Excel or the old system, and import units, owners, tenants and opening balances – checked row by row first.');
         await say(null, 'Month-end that used to take days now takes minutes.');
+      }],
+    ],
+  },
+  {
+    id: 'twocomplex', title: 'NEW · One person, two complexes', blurb: 'An owner with a flat in a second complex switches between them. Each shows only its own accounts, people and messages.',
+    devices: [{ id: 'ph', role: 'owner' }],
+    reset: true,
+    chapters: [
+      ['Acacia Gardens', async () => {
+        const ph = A('ph');
+        await ph.go('payments/statement');
+        await say('ph', 'Lindiwe owns units in Acacia Gardens. One cellphone number, one sign-in.');
+      }],
+      ['Switch to the other complex', async () => {
+        const ph = A('ph');
+        await ph.click({ css: '.cap-chip, .capacity-switch, button.bn-link', text: /./ });
+        await say('ph', 'Lindiwe also owns a flat in Marula Heights. It has its own tile on the first screen.');
+        await ph.click(/Owner · Marula Heights/);
+        await ph.go('payments/statement');
+        await say('ph', 'Now everything is Marula Heights: its account, notices, meetings and messages. Nothing from Acacia Gardens is mixed in.');
+      }],
+      ['And back again', async () => {
+        const ph = A('ph');
+        await ph.click({ css: '.cap-chip, .capacity-switch, button.bn-link', text: /./ });
+        await ph.click({ text: /^Owner(?! ·)/ });
+        await say('ph', 'Back to Acacia Gardens. The managing agent links a person to a further complex by their cellphone number, after confirming it is the same person.');
       }],
     ],
   },

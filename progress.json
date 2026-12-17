@@ -13,6 +13,18 @@
   "updates": [
     {
       "date": "2026-12-17",
+      "title": "Safer records and one person in several complexes",
+      "items": [
+        "Each complex’s notices, broadcasts, signature requests, gate passes and tenant lists now only reach that complex’s own people",
+        "Tenants can no longer open the complex’s financial statements, insurance, contracts or compliance documents on the server",
+        "Two people saving the same record at the same time no longer overwrite each other: the second is told and asked to check the latest version",
+        "One cellphone number can hold roles in several complexes, for example an owner with flats in two schemes, each kept completely apart",
+        "The managing agent links an existing person to a complex by cellphone number, after confirming who it is",
+        "Spreadsheet downloads are protected against hidden formulas"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "New GridKya logo",
       "items": [
         "The new gold and silver GridKya logo replaces the old one in the app, the phone and browser icons, the link preview, this simulator and the capability documents"
