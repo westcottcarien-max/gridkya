@@ -578,6 +578,20 @@ function api(id) {
       await sleep(500);
     },
     // switch this device to another role and wait until the app has really opened there
+    /** Put a small sample PDF into a file field, as if the person had chosen it. */
+    async attach(label, name) {
+      focusDevice(id);
+      const el = await waitFor(() => fieldOf(d(), label));
+      if (!el) return note(String(label));
+      await pointAt(d(), el);
+      await tapFx();
+      const W = win();
+      const box = new W.DataTransfer();
+      box.items.add(new W.File(['%PDF-1.4\n% sample\n'], name, { type: 'application/pdf' }));
+      el.files = box.files;
+      el.dispatchEvent(new W.Event('change', { bubbles: true }));
+      await sleep(900);
+    },
     async swap(role) {
       swapRole(id, role);
       await waitFor(() => { try { return d().frame.contentDocument?.querySelector('.shell main'); } catch (e) { return null; } }, 20000);
@@ -1046,7 +1060,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'meters', title: 'NEW · Meter readings: send, check, report, query', blurb: 'A tenant sends a reading, the managing agent checks it and downloads the report, and the owner raises a utility query with a reference number.',
+    id: 'meters', title: 'Meter readings: send, check, report, query', blurb: 'A tenant sends a reading, the managing agent checks it and downloads the report, and the owner raises a utility query with a reference number.',
     devices: [{ id: 'ph', role: 'tenant' }, { id: 'lap', role: 'agent' }],
     reset: true,
     chapters: [
@@ -1250,6 +1264,43 @@ const STORIES = [
         await own.swap('homeowner');
         await say('own', 'Ravi owns Protea 3 and lives in it. Besides his owner tiles he gets everything a resident has: visitor codes, gate pass, the emergency button, bookings, meters and the Move-In Assistant.');
         await say(null, 'Owner, tenant and managing agent – one rent account, one lease, no arguments.');
+      }],
+    ],
+  },
+  {
+    id: 'agm', title: 'NEW · General meeting: register, proxy, attendance, minutes', blurb: 'An owner says how they will attend and uploads a signed proxy; the managing agent checks it, keeps the register and files the minutes.',
+    devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'agent' }],
+    reset: true,
+    chapters: [
+      ['The owner registers', async () => {
+        const ph = A('ph');
+        await ph.go('governance/meetings/mt_sgm');
+        await ph.click({ css: '.unit-chip', text: /Protea 12/ });
+        await say('ph', 'Lindiwe cannot make the meeting, so they choose “By proxy” and attach the signed form.');
+        await ph.click('By proxy');
+        await ph.fill('Your proxy’s full name', 'Ravi Naidoo');
+        await ph.attach('Signed proxy form (PDF or photo)', 'proxy-form.pdf');
+        await ph.click('Send proxy');
+      }],
+      ['The agent checks the form', async () => {
+        const lap = A('lap');
+        await lap.go('governance/meetings/mt_sgm');
+        await say('lap', 'Who registered and every signed form are listed. The agent can open a form, then accept it or reject it with a reason.');
+        await lap.click({ text: 'Accept', nth: 1 });
+      }],
+      ['The register at the meeting', async () => {
+        const lap = A('lap');
+        await say('lap', 'Registering is not attending: the agent records who is really there, and the quorum is worked out from that.');
+        await lap.click({ css: 'button[aria-label="Protea 12 Proxy"]' });
+      }],
+      ['Minutes, filed once', async () => {
+        const lap = A('lap');
+        await lap.fill('Minutes', 'MINUTES – solar lighting for the common paths was discussed.');
+        await lap.click('Save');
+        const ph = A('ph');
+        await ph.go('documents');
+        await ph.fill('Search documents', 'solar lighting');
+        await say('ph', 'The same minutes appear with the meeting and in Unit & Rules – one record, not two copies.');
       }],
     ],
   },

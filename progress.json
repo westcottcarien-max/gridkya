@@ -13,6 +13,18 @@
   "updates": [
     {
       "date": "2026-12-17",
+      "title": "General meetings: registration, proxies, attendance and minutes",
+      "items": [
+        "Owners say how they will attend each unit’s meeting: in person, online, by proxy or not at all",
+        "Signed proxy forms are uploaded as PDF or photo; the managing agent accepts or rejects them with a reason, and owners can replace or withdraw them",
+        "Attendance is recorded separately from registration, and quorum is worked out from the participation quota",
+        "Each scheme sets its own quorum, notice and proxy limits – the starting values must be confirmed against its own rules",
+        "Minutes are one record, shown with the meeting and in Unit & Rules",
+        "Occupants and neighbours cannot see another owner’s proxy"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Meter readings, consumption reports and utility queries",
       "items": [
         "Tenants and owners send water and electricity readings with a date and photo; owners with more than one unit choose which",
