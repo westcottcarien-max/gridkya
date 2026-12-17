@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .top h1{margin:0;font:700 1.25rem var(--f-head);letter-spacing:.02em}
 .top h1 em{font-style:normal;color:var(--gold)}
+.demo-tag{font:800 .62rem var(--f-body);letter-spacing:.14em;color:#ffb08a;border:1px solid currentColor;border-radius:999px;padding:2px 9px;vertical-align:3px}
 .top p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
 .spacer{flex:1}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem;transition:.15s}
@@ -152,7 +153,7 @@ body.watch #tryBtn{display:inline-block}
 <body>
 <header class="top">
   <div class="logo"><img src="./brand/gridkya-logo-full.jpg" alt="GridKya – Simplifying Smart Community Living" /></div>
-  <div><h1>GridKya <em>Live Simulator</em></h1><p>Six roles. One estate. Everything one person does appears for everyone, instantly.</p></div>
+  <div><h1>GridKya <em>Live Simulator</em> <span class="demo-tag" title="Demonstration: sample people and data. Messages and payments are simulated.">DEMO</span></h1><p>Six roles. One estate. Everything one person does appears for everyone, instantly.</p></div>
   <div class="spacer"></div>
   <span class="verpill" id="verPill" hidden><b id="verTxt"></b><span id="verWhen"></span></span>
   <span class="livepill" id="livePill" hidden><i></i><span id="liveTxt">LIVE</span></span>
@@ -583,9 +584,8 @@ function api(id) {
       doc.dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       await sleep(500);
     },
-    // switch this device to another role and wait until the app has really opened there
-    /** Put a small sample PDF into a file field, as if the person had chosen it. */
-    async attach(label, name) {
+    /** Put a small sample PDF into a named file field, as if the person had chosen it. */
+    async attachPdf(label, name) {
       focusDevice(id);
       const el = await waitFor(() => fieldOf(d(), label));
       if (!el) return note(String(label));
@@ -598,6 +598,7 @@ function api(id) {
       el.dispatchEvent(new W.Event('change', { bubbles: true }));
       await sleep(900);
     },
+    // switch this device to another role and wait until the app has really opened there
     async swap(role) {
       swapRole(id, role);
       await waitFor(() => { try { return d().frame.contentDocument?.querySelector('.shell main'); } catch (e) { return null; } }, 20000);
@@ -1274,7 +1275,128 @@ const STORIES = [
     ],
   },
   {
-    id: 'records', title: 'NEW · Meeting records: agenda versions and the sheets', blurb: 'An agenda changed after the notice keeps its earlier version, and the register and results download as spreadsheets.',
+    id: 'ownerrepair', title: 'NEW · An owner’s repair, seen by four roles', blurb: 'The owner reports it, the estate office gets a quote, a trustee approves the cost, the contractor takes the job and the owner follows along.',
+    devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'office' }, { id: 'ct', role: 'contractor' }],
+    reset: true,
+    chapters: [
+      ['The owner reports it', async () => {
+        const ph = A('ph');
+        await ph.go('maintenance/report');
+        await say('ph', 'Lindiwe owns two units. They choose the unit and describe the problem.');
+        await ph.choose('Where', 'In Fynbos 16');
+        await ph.fill('What’s wrong?', 'Gutter leaking over the balcony');
+        await ph.click('Send report');
+      }],
+      ['The office gets a quote', async () => {
+        const lap = A('lap');
+        const tid = (dev('ph').frame.contentWindow.location.hash.split('/maintenance/')[1] || '');
+        story.ticket = tid;
+        await lap.go('maintenance/' + tid);
+        await say('lap', 'The same repair is now on the estate office’s board. The quote is above this scheme’s limit, so a trustee must approve it.');
+        await lap.click('Capture a quote');
+        await lap.choose('Contractor', /AquaFix/);
+        await lap.fill(/Amount incl\. VAT/, '8000');
+        await lap.fill('Scope', 'Replace the gutter and seal the joint');
+        await lap.click('Save');
+        await lap.click('Ask trustees');
+      }],
+      ['A trustee approves', async () => {
+        const lap = A('lap');
+        await lap.swap('trustee');
+        await lap.go('maintenance');
+        await say('lap', 'Ravi, a trustee, sees what it is and what it costs, and approves it.');
+        await lap.click('Approve');
+      }],
+      ['The order goes out', async () => {
+        const lap = A('lap');
+        await lap.swap('office');
+        await lap.go('maintenance/' + story.ticket);
+        await lap.click('Accept');
+        await say('lap', 'Now the purchase order can be issued, and the contractor is told.');
+      }],
+      ['The contractor accepts', async () => {
+        const ct = A('ct');
+        await ct.go('contractor/jobs/' + story.ticket);
+        await say('ct', 'The plumber sees the job and accepts it.');
+        await ct.click('Accept job');
+      }],
+      ['The owner follows along', async () => {
+        const ph = A('ph');
+        await ph.go('maintenance/' + story.ticket);
+        await say('ph', 'Without a phone call, Lindiwe sees who has the job and every step so far.');
+      }],
+    ],
+  },
+  {
+    id: 'ownerlife', title: 'NEW · An owner’s messages, rules, minutes and community', blurb: 'A private message to the office and the answer, the conduct rules, last year’s AGM minutes, and estate events for an owner who lives in.',
+    devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'office' }],
+    reset: true,
+    chapters: [
+      ['A private message', async () => {
+        const ph = A('ph');
+        await ph.go('communication/chat');
+        await say('ph', 'Lindiwe writes to the estate office. No phone numbers are shared and nothing goes to a group.');
+        await ph.fill('Message', 'When will the gutters be serviced?');
+        await ph.click({ css: 'form.chat-input button' });
+      }],
+      ['The office answers', async () => {
+        const lap = A('lap');
+        await lap.go('communication/chat/usr_lindiwe');
+        await lap.fill('Message', 'They are booked for the first week of next month.');
+        await lap.click({ css: 'form.chat-input button' });
+        const ph = A('ph');
+        await ph.go('communication/chat');
+        await say('ph', 'The answer arrives in the same private conversation.');
+      }],
+      ['Unit and rules', async () => {
+        const ph = A('ph');
+        await ph.go('info/rules');
+        await say('ph', 'The estate’s conduct rules, always the current version.');
+        await ph.go('documents');
+        await ph.fill('Search documents', 'AGM minutes');
+        await say('ph', 'Minutes of past meetings are kept with the other documents and can be searched.');
+      }],
+      ['Community, for an owner who lives in', async () => {
+        const ph = A('ph');
+        await ph.swap('homeowner');
+        await ph.go('community/events');
+        await say('ph', 'Ravi owns their home and lives in it, so they also get events, bookings, the marketplace and the gate.');
+        await ph.click('I’ll be there');
+      }],
+    ],
+  },
+  {
+    id: 'tenantday', title: 'NEW · A tenant’s home in one place', blurb: 'Rent, the move-in checklist, instant answers about the estate and a facility booking.',
+    devices: [{ id: 'ph', role: 'tenant' }],
+    reset: true,
+    chapters: [
+      ['Rent at a glance', async () => {
+        const ph = A('ph');
+        await ph.go('payments/rent');
+        await say('ph', 'Thandi sees what is owed, the lease and every invoice. In this demonstration no money moves.');
+      }],
+      ['Moving in', async () => {
+        const ph = A('ph');
+        await ph.go('tenant/move-in');
+        await say('ph', 'A checklist for the new home. Steps tick themselves when GridKya sees them done.');
+      }],
+      ['Ask GridKya', async () => {
+        const ph = A('ph');
+        await ph.go('ask');
+        await ph.click('Can I keep a dog?');
+        await say('ph', 'The answer comes from this estate’s own rules.');
+      }],
+      ['Bookings and neighbours', async () => {
+        const ph = A('ph');
+        await ph.go('community/bookings');
+        await say('ph', 'The clubhouse, braai area, pool deck and tennis court are booked here.');
+        await ph.go('community/market');
+        await say('ph', 'And a marketplace for the neighbours, without sharing phone numbers.');
+      }],
+    ],
+  },
+  {
+    id: 'records', title: 'Meeting records: agenda versions and the sheets', blurb: 'An agenda changed after the notice keeps its earlier version, and the register and results download as spreadsheets.',
     devices: [{ id: 'lap', role: 'agent' }],
     reset: true,
     chapters: [
@@ -1377,7 +1499,7 @@ const STORIES = [
         await say('ph', 'Lindiwe cannot make the meeting, so they choose “By proxy” and attach the signed form.');
         await ph.click('By proxy');
         await ph.fill('Your proxy’s full name', 'Ravi Naidoo');
-        await ph.attach('Signed proxy form (PDF or photo)', 'proxy-form.pdf');
+        await ph.attachPdf('Signed proxy form (PDF or photo)', 'proxy-form.pdf');
         await ph.click('Send proxy');
       }],
       ['The agent checks the form', async () => {
@@ -1425,7 +1547,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'notice', title: 'A notice to the whole estate', blurb: 'One notice reaches every resident in the app, by SMS and by email.',
+    id: 'notice', title: 'A notice to the whole estate', blurb: 'One notice reaches every resident in the app. SMS and email are simulated in this demonstration.',
     devices: [{ id: 'lap', role: 'agent' }, { id: 'ph', role: 'tenant' }],
     reset: true,
     chapters: [
@@ -1435,7 +1557,7 @@ const STORIES = [
         await say('lap', 'Water will be off on Thursday. The agent starts from a ready-made template instead of a blank page.');
         await lap.choose('Start from a template', /water/i);
         await sleep(700);
-        await say('lap', 'Choose who receives it, and send. One notice reaches the app, SMS and email.');
+        await say('lap', 'Choose who receives it, and send. The notice reaches the app; SMS and email are only simulated here, so nothing leaves GridKya.');
         await lap.click(/^Send to/);
       }],
       ['Residents receive it', async () => {
