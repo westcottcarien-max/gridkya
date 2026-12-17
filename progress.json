@@ -13,6 +13,17 @@
   "updates": [
     {
       "date": "2026-12-17",
+      "title": "Reminders and notices reach the right people, once",
+      "items": [
+        "Owners with a unit still to vote are reminded two days before voting closes",
+        "A double tap or a repeated server job can no longer send the same notice twice",
+        "Levy change and special levy notices go to owners only, not tenants",
+        "Owners are told when general meeting minutes are filed",
+        "Failed emails and SMS messages are tried again, up to three times; sign-in PINs are never written to the message log"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Voting, quorum and published results",
       "items": [
         "One ballot per unit per resolution, by its owner or accepted proxy; it cannot be changed, repeated or cast after the closing date",

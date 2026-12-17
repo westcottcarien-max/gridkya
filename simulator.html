@@ -1268,7 +1268,25 @@ const STORIES = [
     ],
   },
   {
-    id: 'voting', title: 'NEW · Voting: one ballot per unit, quorum, published result', blurb: 'An owner votes for each unit, the managing agent verifies the quorum, checks the count and publishes it. Nobody sees a running total as if it were the result.',
+    id: 'reminders', title: 'NEW · Reminders: a vote is closing', blurb: 'The managing agent’s reminders go only to the owners who still have a unit to vote for.',
+    devices: [{ id: 'lap', role: 'agent' }, { id: 'ph', role: 'owner' }],
+    reset: true,
+    chapters: [
+      ['Send the reminder', async () => {
+        const lap = A('lap');
+        await lap.go('communication/broadcast');
+        await say('lap', 'Reminders run by themselves every day. The one for closing votes reaches only owners who still have a unit to vote for. It can also be run now.');
+        await lap.click({ text: 'Run now', nth: 2 });
+      }],
+      ['The owner is told', async () => {
+        const ph = A('ph');
+        await ph.click({ css: 'button[aria-label^="Notifications"]' });
+        await say('ph', 'Lindiwe sees it in the app. SMS, email and WhatsApp stay logged only until a provider is connected.');
+      }],
+    ],
+  },
+  {
+    id: 'voting', title: 'Voting: one ballot per unit, quorum, published result', blurb: 'An owner votes for each unit, the managing agent verifies the quorum, checks the count and publishes it. Nobody sees a running total as if it were the result.',
     devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'agent' }],
     reset: true,
     chapters: [
