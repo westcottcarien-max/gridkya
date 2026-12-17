@@ -419,6 +419,10 @@ function fieldOf(d, label) {
   const modals = doc.querySelectorAll('.modal');
   const roots = modals.length ? [modals[modals.length - 1], doc] : [doc];
   for (const root of roots) {
+    for (const f of root.querySelectorAll('input[aria-label],textarea[aria-label]')) {
+      const t = norm(f.getAttribute('aria-label'));
+      if ((re ? re.test(t) : t.toLowerCase() === label.toLowerCase()) && visible(f)) return f;
+    }
     for (const f of root.querySelectorAll('label.field')) {
       const t = norm(f.querySelector('.field-label')?.textContent);
       if (re ? re.test(t) : t.toLowerCase() === label.toLowerCase()) {
@@ -1000,7 +1004,7 @@ const STORIES = [
       ['Water from meter readings', async () => {
         const lap = A('lap');
         await lap.go('finance/levies');
-        await say('lap', 'Sub-metered water and electricity: enter the closing readings (residents’ own readings appear automatically), and GridKya bills each unit at the municipal tariff, with VAT.');
+        await say('lap', 'Sub-metered water and electricity: enter the closing readings (residents’ own readings count once you have checked them), and GridKya bills each unit at the municipal tariff, with VAT.');
       }],
       ['Levy clearance certificate', async () => {
         const lap = A('lap');
@@ -1042,7 +1046,53 @@ const STORIES = [
     ],
   },
   {
-    id: 'repairs2', title: 'NEW · Repairs: accept, delay, message, trustee approval', blurb: 'The contractor accepts and reports a delay, the tenant sees it and replies, and a big quote goes to the trustees before any order is placed.',
+    id: 'meters', title: 'NEW · Meter readings: send, check, report, query', blurb: 'A tenant sends a reading, the managing agent checks it and downloads the report, and the owner raises a utility query with a reference number.',
+    devices: [{ id: 'ph', role: 'tenant' }, { id: 'lap', role: 'agent' }],
+    reset: true,
+    chapters: [
+      ['The tenant sends a reading', async () => {
+        const ph = A('ph');
+        await ph.go('watchdog/readings');
+        await say('ph', 'Thandi types the number on the electricity meter, with a photo if she likes. It waits for the managing agent to check it.');
+        await ph.fill(/Reading today/, '19053');
+        await ph.click('Save reading');
+      }],
+      ['The managing agent checks it', async () => {
+        const lap = A('lap');
+        await lap.go('finance/readings');
+        await say('lap', 'Unusual readings are listed first. Only checked readings are ever billed.');
+        await lap.click(/^Approve all that look normal/);
+      }],
+      ['Reports', async () => {
+        await say('lap', 'Missing readings are counted, and the month’s consumption report downloads as Excel or CSV.');
+      }],
+      ['The owner asks about it', async () => {
+        const ph = A('ph');
+        await ph.swap('owner');
+        await ph.go('watchdog/readings');
+        await ph.click({ css: '.segmented button', text: /Protea 12/ });
+        await say('ph', 'Lindiwe sees the readings for each of their units, and raises a query about one of them.');
+        await ph.click('New query');
+        await ph.fill('Subject', 'Electricity seems high');
+        await ph.fill('What looks wrong?', 'The unit was empty for two weeks.');
+        await ph.click('Send query');
+      }],
+      ['The agent answers', async () => {
+        const lap = A('lap');
+        await lap.go('finance/readings');
+        await lap.fill(/^Answer UQ-/, 'The geyser was left on. Please check its timer.');
+        await lap.click('Send answer');
+      }],
+      ['Accept or escalate', async () => {
+        const ph = A('ph');
+        await ph.go('watchdog/readings');
+        await say('ph', 'The answer is on the query with its full history. Lindiwe accepts it, or escalates it.');
+        await ph.click('I accept');
+      }],
+    ],
+  },
+  {
+    id: 'repairs2', title: 'Repairs: accept, delay, message, trustee approval', blurb: 'The contractor accepts and reports a delay, the tenant sees it and replies, and a big quote goes to the trustees before any order is placed.',
     devices: [{ id: 'ph', role: 'tenant' }, { id: 'lap', role: 'office' }, { id: 'ct', role: 'contractor' }],
     reset: true,
     chapters: [

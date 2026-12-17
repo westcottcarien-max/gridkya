@@ -13,6 +13,17 @@
   "updates": [
     {
       "date": "2026-12-17",
+      "title": "Meter readings, consumption reports and utility queries",
+      "items": [
+        "Tenants and owners send water and electricity readings with a date and photo; owners with more than one unit choose which",
+        "The managing agent approves or rejects each reading, sees unusual and missing ones first, and only approved readings are billed",
+        "A replaced meter or one that rolled over is worked out correctly; a billed reading can no longer be changed",
+        "Consumption reports download as Excel or CSV",
+        "Utility queries have a reference number, evidence photo, answers, escalation and a history nobody can rewrite"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Repairs: one record from report to payment",
       "items": [
         "Contractors accept or decline a job, give an expected time and report delays; quote requests now reach them on a server too",
