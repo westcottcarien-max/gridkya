@@ -475,6 +475,12 @@ function api(id) {
       if (opts.twice) { await sleep(450); (lookup(d(), m) || el).click(); }
       await sleep(opts.after ?? 800);
     },
+    async look(m) {
+      focusDevice(id);
+      const el = await waitFor(() => lookup(d(), m), 7000);
+      if (!el) return note(String(m.text || m.css || m));
+      await pointAt(d(), el);
+    },
     async fill(label, text) {
       focusDevice(id);
       const el = await waitFor(() => fieldOf(d(), label));
@@ -1268,7 +1274,27 @@ const STORIES = [
     ],
   },
   {
-    id: 'money', title: 'NEW · Money to the cent: interest and special levies', blurb: 'Interest only on what is already overdue, and a special levy whose shares add up to exactly the amount approved.',
+    id: 'records', title: 'NEW · Meeting records: agenda versions and the sheets', blurb: 'An agenda changed after the notice keeps its earlier version, and the register and results download as spreadsheets.',
+    devices: [{ id: 'lap', role: 'agent' }],
+    reset: true,
+    chapters: [
+      ['The agenda keeps its history', async () => {
+        const lap = A('lap');
+        await lap.go('governance/meetings/mt_sgm');
+        await lap.fill('New agenda item', 'Gate motor quote');
+        await lap.click({ css: 'input[aria-label="New agenda item"] + button' });
+        await lap.click({ css: 'details summary' });
+        await say('lap', 'The notice has gone out, so a change to the agenda keeps the earlier version for everyone to see.');
+      }],
+      ['The register and results', async () => {
+        const lap = A('lap');
+        await lap.look({ css: 'button[aria-label="Attendance register Excel"]' });
+        await say('lap', 'The attendance register downloads as Excel or CSV. Once results are published, a results sheet joins it for the minute book.');
+      }],
+    ],
+  },
+  {
+    id: 'money', title: 'Money to the cent: interest and special levies', blurb: 'Interest only on what is already overdue, and a special levy whose shares add up to exactly the amount approved.',
     devices: [{ id: 'lap', role: 'agent' }],
     reset: true,
     chapters: [
