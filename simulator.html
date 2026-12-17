@@ -1268,7 +1268,39 @@ const STORIES = [
     ],
   },
   {
-    id: 'agm', title: 'NEW · General meeting: register, proxy, attendance, minutes', blurb: 'An owner says how they will attend and uploads a signed proxy; the managing agent checks it, keeps the register and files the minutes.',
+    id: 'voting', title: 'NEW · Voting: one ballot per unit, quorum, published result', blurb: 'An owner votes for each unit, the managing agent verifies the quorum, checks the count and publishes it. Nobody sees a running total as if it were the result.',
+    devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'agent' }],
+    reset: true,
+    chapters: [
+      ['One ballot per unit', async () => {
+        const ph = A('ph');
+        await ph.go('governance/resolutions');
+        await say('ph', 'Lindiwe votes once for each unit. A ballot cannot be changed, and only the unit’s owner or accepted proxy can cast it.');
+        await ph.click({ css: 'button[aria-label="For – Protea 12"]' });
+        await ph.click({ css: 'button[aria-label="Against – Fynbos 16"]' });
+      }],
+      ['Verify the quorum', async () => {
+        const lap = A('lap');
+        await lap.go('governance/meetings/mt_sgm');
+        await say('lap', 'At the meeting the agent records who is there, then declares the quorum. Each vote and each attendance is weighed by the unit’s participation quota.');
+        for (let n = 1; n <= 11; n++) await lap.click({ css: `button[aria-label="Protea ${n} In"]` }, { after: 120 });
+        await lap.click('Declare quorum');
+      }],
+      ['Check, then publish', async () => {
+        const lap = A('lap');
+        await say('lap', 'The running count is marked provisional. The agent closes the voting, checks it, and only then publishes the result.');
+        await lap.click('Close voting');
+        await lap.click('Publish result');
+      }],
+      ['Owners see the result', async () => {
+        const ph = A('ph');
+        await ph.go('governance/meetings/mt_sgm');
+        await say('ph', 'Owners see the published totals and the quorum – never how another owner voted.');
+      }],
+    ],
+  },
+  {
+    id: 'agm', title: 'General meeting: register, proxy, attendance, minutes', blurb: 'An owner says how they will attend and uploads a signed proxy; the managing agent checks it, keeps the register and files the minutes.',
     devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'agent' }],
     reset: true,
     chapters: [

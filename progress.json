@@ -13,6 +13,19 @@
   "updates": [
     {
       "date": "2026-12-17",
+      "title": "Voting, quorum and published results",
+      "items": [
+        "One ballot per unit per resolution, by its owner or accepted proxy; it cannot be changed, repeated or cast after the closing date",
+        "Vote weight comes from the unit register when votes are counted, never from the voter’s device",
+        "Ballots are private to the unit’s owners and the managing agent; trustees see published totals",
+        "The count is provisional until the agent closes the voting and publishes it",
+        "General meeting results need a declared quorum, which reopens if the attendance register changes",
+        "Vote notices go to owners, not tenants; opening an online meeting link is noted but is not attendance",
+        "Trustees can no longer change results, quorum or general meetings on the server"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "General meetings: registration, proxies, attendance and minutes",
       "items": [
         "Owners say how they will attend each unit’s meeting: in person, online, by proxy or not at all",
