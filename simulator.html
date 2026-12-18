@@ -1275,7 +1275,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'ownerrepair', title: 'NEW · An owner’s repair, seen by four roles', blurb: 'The owner reports it, the estate office gets a quote, a trustee approves the cost, the contractor takes the job and the owner follows along.',
+    id: 'ownerrepair', title: 'An owner’s repair, seen by four roles', blurb: 'The owner reports it, the estate office gets a quote, a trustee approves the cost, the contractor takes the job and the owner follows along.',
     devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'office' }, { id: 'ct', role: 'contractor' }],
     reset: true,
     chapters: [
@@ -1328,7 +1328,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'ownerlife', title: 'NEW · An owner’s messages, rules, minutes and community', blurb: 'A private message to the office and the answer, the conduct rules, last year’s AGM minutes, and estate events for an owner who lives in.',
+    id: 'ownerlife', title: 'An owner’s messages, rules, minutes and community', blurb: 'A private message to the office and the answer, the conduct rules, last year’s AGM minutes, and estate events for an owner who lives in.',
     devices: [{ id: 'ph', role: 'owner' }, { id: 'lap', role: 'office' }],
     reset: true,
     chapters: [
@@ -1366,7 +1366,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'tenantday', title: 'NEW · A tenant’s home in one place', blurb: 'Rent, the move-in checklist, instant answers about the estate and a facility booking.',
+    id: 'tenantday', title: 'A tenant’s home in one place', blurb: 'Rent, the move-in checklist, instant answers about the estate and a facility booking.',
     devices: [{ id: 'ph', role: 'tenant' }],
     reset: true,
     chapters: [
@@ -1573,7 +1573,7 @@ const STORIES = [
     ],
   },
   {
-    id: 'watchdog', title: 'The Utility Watchdog', blurb: 'A resident checks an electricity bill against their own meter and the tariff.',
+    id: 'watchdog', title: 'NEW · The Utility Watchdog', blurb: 'A resident checks an electricity bill against their own meter readings and the tariff on file.',
     devices: [{ id: 'ph', role: 'tenant' }, { id: 'lap', role: 'agent' }],
     reset: true,
     chapters: [
@@ -1585,14 +1585,19 @@ const STORIES = [
         await ph.fill(/Total amount billed/, '2150');
         await ph.fill(/Opening reading/, '18652');
         await ph.fill(/Closing reading/, '19041');
-        await ph.click(/Run my Fair Metering check/);
+        await ph.click(/Run my bill check/);
         await sleep(800);
-        await say('ph', 'GridKya compares the bill with the meter and the official municipal tariff, and shows the difference in rands.');
+        await say('ph', 'GridKya compares the bill with the readings and the tariff on file, lists possible discrepancies and shows the difference in rands. It is a guide, not a ruling, and says how reliable the figures are.');
       }],
-      ['Agent sees utilities', async () => {
+      ['Agent sees the complex', async () => {
         const lap = A('lap');
-        await lap.go('finance/utilities');
-        await say('lap', 'The managing agent monitors utilities for the whole complex, and gets a flag when something looks wrong.');
+        await lap.go('watchdog/estate');
+        await say('lap', 'The managing agent sees the complex’s readings (submitted, verified, estimated, missing), open queries and how many bill checks show a possible discrepancy.');
+      }],
+      ['Tariffs are published by dréCAR', async () => {
+        const lap = A('lap');
+        await lap.go('watchdog/tariffs');
+        await say('lap', 'Tariffs are published only by a GridKya Administrator, each version with its start date and source. The managing agent, trustees, owners and tenants can read them, but there is nothing to edit. An earlier month is always checked against the tariff of that month.');
       }],
     ],
   },

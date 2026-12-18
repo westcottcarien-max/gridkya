@@ -11,6 +11,13 @@
     { "id": "contractor", "label": "Contractor", "status": "ready", "note": "First full version – work orders, clock in/out on site, before/after photo check, scorecard; to be refined", "story": "roles" }
   ],
   "updates": [
+    {"date": "2026-12-18", "title": "Utility Watchdog: new logo, easy to find, tariffs set only by dréCAR", "items": [
+  "The Tariff Watchdog logo is now the new artwork, and the Watchdog has a large banner and menu entry for owners, tenants, trustees and managing agents, on phone and laptop",
+  "Only a GridKya Administrator (dréCAR) can prepare, approve, publish or withdraw a tariff. Managing agents, trustees, owners and tenants can read tariffs but not change them – the server refuses it too",
+  "Every tariff is a version with a start date and a source. A bill is checked against the tariff of its own month, and tariffs that are samples or unverified are clearly flagged",
+  "The Watchdog no longer claims to be independent or an official body. It is described as a bill and meter-reading check, with the limits of each report shown",
+  "Managing agents and trustees get an estate summary of readings, queries and bill checks; reports say whether the readings were submitted, verified, estimated or billed"
+]},
     {"date": "2026-12-17", "title": "Safer demonstration and fixes for live use", "items": [
   "The emergency button and the marketplace now say clearly that nobody is alerted or messaged in the demonstration",
   "Fixed before it reached a live server: residents would have been refused when hosting an event, selling an item, reporting an incident or a group message, or saying they are safe",
