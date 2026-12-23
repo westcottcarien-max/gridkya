@@ -11,6 +11,15 @@
     { "id": "contractor", "label": "Contractor", "status": "ready", "note": "First full version – work orders, clock in/out on site, before/after photo check, scorecard; to be refined", "story": "roles" }
   ],
   "updates": [
+    {"date": "2026-12-23", "title": "Utility tariffs with block limits and Eskom seasons; each complex’s own recovery rates", "items": [
+  "The GridKya Administrator now enters each block’s limits with signs (≥ > ≤ <), so 499 and 500 fall in the first block and 500.0001 in the next. Blocks are priced inclining: 600 units on ≤500 at R2 and >500 at R3 is R1 300",
+  "Electricity can have any number of fixed charges, each with its own description and amount. Water has fixed charges per block, and only the block the usage lands in applies",
+  "Eskom only: time-of-use prices. High season is June to August and low season September to May, chosen by the billing month. Peak, standard and off-peak shares must total 100% and the user never types them",
+  "One tile per supplier with a Water | Electricity switch. The administrator keeps the supplier list, and yearly updates are a new version from the current rates",
+  "New Estimate my bill screen for owners, tenants, trustees and managing agents. Every estimate and report says it covers utility charges only, not rates and taxes or the complex’s levies. Estate agents get no estimate",
+  "Each complex’s managing agent now captures the complex’s own recovery rates under Finance → Month-end billing. Billing uses only those, never the tariff book. Trustees are told of each change, and owners and tenants can read the rates but not change them",
+  "A billing month with no recovery rates is not billed, and says why. Rates used by a billing run are frozen"
+]},
     {"date": "2026-12-18", "title": "Utility Watchdog: new logo, easy to find, tariffs set only by dréCAR", "items": [
   "The Tariff Watchdog logo is now the new artwork, and the Watchdog has a large banner and menu entry for owners, tenants, trustees and managing agents, on phone and laptop",
   "Only a GridKya Administrator (dréCAR) can prepare, approve, publish or withdraw a tariff. Managing agents, trustees, owners and tenants can read tariffs but not change them – the server refuses it too",

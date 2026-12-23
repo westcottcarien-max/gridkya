@@ -1594,6 +1594,20 @@ const STORIES = [
         await lap.go('watchdog/estate');
         await say('lap', 'The managing agent sees the complex’s readings (submitted, verified, estimated, missing), open queries and how many bill checks show a possible discrepancy.');
       }],
+      ['Estimate what a bill should be', async () => {
+        const ph = A('ph');
+        await ph.go('watchdog/estimate');
+        await say('ph', 'Thandi chooses the supplier, the billing month and types the consumption exactly as it is on her bill. GridKya works out the block it lands in, the fixed charges and the VAT.');
+        await ph.fill(/Consumption on the bill/, '500');
+        await ph.click(/Estimate my bill/);
+        await sleep(600);
+        await say('ph', 'The estimate says clearly that it covers utility charges only, not rates and taxes or the complex’s levies. Eskom works the same way, with the season taken from the billing month.');
+      }],
+      ['The complex’s own recovery rates', async () => {
+        const lap = A('lap');
+        await lap.go('finance/levies');
+        await say('lap', 'The managing agent captures the complex’s own water and electricity recovery rates here. Month-end billing uses these and nothing else, so the tariff book can never change what an owner is billed. Trustees are told of every change, and owners and tenants can read the rates but not change them.');
+      }],
       ['Tariffs are published by dréCAR', async () => {
         const lap = A('lap');
         await lap.go('watchdog/tariffs');
