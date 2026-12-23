@@ -18,7 +18,8 @@
   "One tile per supplier with a Water | Electricity switch. The administrator keeps the supplier list, and yearly updates are a new version from the current rates",
   "New Estimate my bill screen for owners, tenants, trustees and managing agents. Every estimate and report says it covers utility charges only, not rates and taxes or the complex’s levies. Estate agents get no estimate",
   "Each complex’s managing agent now captures the complex’s own recovery rates under Finance → Month-end billing. Billing uses only those, never the tariff book. Trustees are told of each change, and owners and tenants can read the rates but not change them",
-  "A billing month with no recovery rates is not billed, and says why. Rates used by a billing run are frozen"
+  "A billing month with no recovery rates is not billed, and says why. Rates used by a billing run are frozen",
+  "Adding a supplier is now a pick-list of all 257 South African municipalities (by province), Eskom and the water boards, so nobody can be added twice under different spellings; a firm that is not listed can still be typed in"
 ]},
     {"date": "2026-12-18", "title": "Utility Watchdog: new logo, easy to find, tariffs set only by dréCAR", "items": [
   "The Tariff Watchdog logo is now the new artwork, and the Watchdog has a large banner and menu entry for owners, tenants, trustees and managing agents, on phone and laptop",
