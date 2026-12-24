@@ -11,6 +11,13 @@
     { "id": "contractor", "label": "Contractor", "status": "ready", "note": "Six tiles – quotes, jobs, progress, invoices, compliance documents and rating, grouped by complex", "story": "contractortiles" }
   ],
   "updates": [
+    {"date": "2026-12-24", "title": "The circle, first stage: repairs", "items": [
+      "Every repair shows everyone the same line: Reported, Arranged, Being done, Please check, Done – and who must act next",
+      "Whoever must act sees “Your turn” and one large button; others see who they are waiting for",
+      "Tenants and owners see the contractor company and how far the job is, without prices",
+      "The managing agent gets a ‘Waiting for you’ list; trustees see only repairs that need their decision, plus a count",
+      "Test it: the story ‘The circle: one repair, everyone’s part’, or use the DEMO button to follow a repair round"
+    ]},
     {"date": "2026-12-24", "title": "Demo: switch profile from any screen", "items": [
       "A Demo button at the top of the app switches between all the profiles, for testing and for showing clients",
       "The managing agent opens at the complex you were in, so a quote or report you just sent is there"

@@ -1575,7 +1575,46 @@ const STORIES = [
     ],
   },
   {
-    id: 'contractortiles', title: 'NEW · The contractor’s six tiles', blurb: 'Quotes and jobs grouped by complex, compliance documents the managing agent approves, and a rating that stays with the contractor.',
+    id: 'circle', title: 'NEW · The circle: one repair, everyone’s part', blurb: 'Every role sees the same line – where the repair is, who must act and what happens next – and only its own step.',
+    devices: [{ id: 'ph', role: 'tenant' }, { id: 'ct', role: 'contractor' }],
+    reset: true,
+    chapters: [
+      ['Where is my repair?', async () => {
+        const ph = A('ph');
+        await ph.go('maintenance/tkt_1');
+        await say('ph', 'Thandi’s geyser is leaking. One line tells her where it is: arranged, and waiting for AquaFix Plumbing.');
+      }],
+      ['The contractor’s turn', async () => {
+        const ct = A('ct');
+        await ct.go('contractor/jobs/tkt_1');
+        await say('ct', 'The plumber sees the same line, but for him it says “Your turn”, with one large button.');
+        await ct.click('Demo: I am at the estate');
+        await ct.photo();
+        await ct.click('Start the job');
+        await ct.click('40%');
+      }],
+      ['Everyone sees it move', async () => {
+        const ph = A('ph');
+        await ph.go('maintenance/tkt_1');
+        await say('ph', 'Without phoning anyone, Thandi sees it is being done, by whom, and how far – but no prices.');
+      }],
+      ['Please check', async () => {
+        const ct = A('ct'), ph = A('ph');
+        await ct.photo();
+        await ct.click('Job finished');
+        await ph.go('maintenance/tkt_1');
+        await say('ph', 'Now it is Thandi’s turn. Nothing is closed until the resident says it is fixed.');
+        await ph.click(/Confirm it’s fixed/);
+      }],
+      ['Round to the invoice', async () => {
+        const ct = A('ct');
+        await ct.go('contractor/jobs/tkt_1');
+        await say('ct', 'The circle moves back to the plumber: send the invoice. Then the managing agent approves, pays and rates.');
+      }],
+    ],
+  },
+  {
+    id: 'contractortiles', title: 'The contractor’s six tiles', blurb: 'Quotes and jobs grouped by complex, compliance documents the managing agent approves, and a rating that stays with the contractor.',
     devices: [{ id: 'ph', role: 'contractor' }, { id: 'lap', role: 'office' }],
     reset: true,
     chapters: [
