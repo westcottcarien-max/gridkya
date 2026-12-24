@@ -8,9 +8,16 @@
     { "id": "estate", "label": "Estate Agent", "status": "ready", "note": "First full version – listings, leads with Buyer Suitability Score, viewings with gate codes, Instant Estate Report, Heat Map; to be refined", "story": "roles" },
     { "id": "trustee", "label": "Trustee", "status": "ready", "note": "First full version – Decision Centre, Risk Dashboard, Health Score, digital voting and board reports; to be refined", "story": "roles" },
     { "id": "tenant", "label": "Tenant", "status": "ready", "note": "Built and tested – Landlord & Rent (invoices, proof of payment, signed lease, late notices), Move-In Assistant and Ask GridKya", "story": "rent" },
-    { "id": "contractor", "label": "Contractor", "status": "ready", "note": "First full version – work orders, clock in/out on site, before/after photo check, scorecard; to be refined", "story": "roles" }
+    { "id": "contractor", "label": "Contractor", "status": "ready", "note": "Six tiles – quotes, jobs, progress, invoices, compliance documents and rating, grouped by complex", "story": "contractortiles" }
   ],
   "updates": [
+    {"date": "2026-12-24", "title": "Only tiles for tenants, owners, trustees and contractors; six new contractor tiles", "items": [
+      "Tenants, owners, trustees and contractors now open to a few large tiles, made for a phone. No side menu. A red number shows where something is waiting",
+      "The Utility Watchdog is the first and widest tile for residents",
+      "Contractors: My Quotes, My Jobs, My Progress, My Invoices, My Compliance Documents and My Rating, grouped by complex",
+      "The managing agent approves a contractor’s documents before they can be asked to quote or be booked, and only the managing agent rates their work",
+      "Test it: open the demo as the contractor (…/gridkya/#contractor) or try the story ‘The contractor’s six tiles’"
+    ]},
     {"date": "2026-12-23", "title": "Utility tariffs with block limits and Eskom seasons; each complex’s own recovery rates", "items": [
   "The GridKya Administrator now enters each block’s limits with signs (≥ > ≤ <), so 499 and 500 fall in the first block and 500.0001 in the next. Blocks are priced inclining: 600 units on ≤500 at R2 and >500 at R3 is R1 300",
   "Electricity can have any number of fixed charges, each with its own description and amount. Water has fixed charges per block, and only the block the usage lands in applies",

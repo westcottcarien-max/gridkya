@@ -640,7 +640,7 @@ const STORIES = [
       }],
       ['Owner', async () => {
         await A('ph').swap('owner');
-        await say('ph', 'An owner sees every unit they own: what is due, what needs their attention, their tenants and their statements.');
+        await say('ph', 'An owner opens to a few large tiles: money, tenants, votes and more, with a red number where something is waiting.');
         await sleep(900);
       }],
       ['Tenant', async () => {
@@ -651,7 +651,7 @@ const STORIES = [
       }],
       ['Contractor', async () => {
         await A('ph').swap('contractor');
-        await say('ph', 'Contractors get a portal of their own: jobs, quotes, invoices and payment dates, and nothing else.');
+        await say('ph', 'Contractors get six tiles: quotes, jobs, progress, invoices, compliance documents and rating – and nothing else.');
         await A('ph').go('contractor/jobs');
         await sleep(1200);
         await say(null, 'Six capacities, one estate. Next, watch them work together in the other stories.');
@@ -695,11 +695,11 @@ const STORIES = [
         await ct.click('Demo: I am at the estate');
         await say('ct', '…takes a before photo of the leak and starts the work…');
         await ct.photo();
-        await ct.click(/I’ve started/);
-        await say('ct', '…then an after photo, a note, and marks the job complete. GridKya checks the before and after photos.');
+        await ct.click('Start the job');
+        await say('ct', '…then an after photo, a note, and says the job is finished. GridKya checks the before and after photos.');
         await ct.photo();
-        await ct.fill('Note for the estate', 'Valve replaced and tested for 30 minutes. No leaks.');
-        await ct.click('Mark complete');
+        await ct.fill('Note for the managing agent', 'Valve replaced and tested for 30 minutes. No leaks.');
+        await ct.click('Job finished');
       }],
       ['Tenant signs it off', async () => {
         const ph = A('ph');
@@ -933,8 +933,8 @@ const STORIES = [
       ['Everything at a glance', async () => {
         const ph = A('ph');
         await ph.go('');
-        await say('ph', 'Lindiwe owns Protea 12 and Fynbos 16, and lets both. Her home screen adds up the levies due on all her units.');
-        await say('ph', 'Below it, only what needs her attention: overdue levies, a vote, a meeting and a lease that is about to end.');
+        await say('ph', 'Lindiwe owns Protea 12 and Fynbos 16, and lets both. Her home screen is a few large tiles and nothing else – the money tile adds up what is due on all her units.');
+        await say('ph', 'A red number on a tile shows that something is waiting for her: overdue levies, a vote, a meeting or a lease that is about to end.');
       }],
       ['Her levy account and reference', async () => {
         const ph = A('ph');
@@ -1052,15 +1052,17 @@ const STORIES = [
       }],
       ['Switch to the other complex', async () => {
         const ph = A('ph');
-        await ph.click({ css: '.cap-chip, .capacity-switch, button.bn-link', text: /./ });
-        await say('ph', 'Lindiwe also owns a flat in Marula Heights. It has its own tile on the first screen.');
+        await ph.go('auth/profile');
+        await ph.click('Switch to another role');
+        await say('ph', 'Lindiwe also owns a flat in Marula Heights. She taps her picture, then “Switch to another role”, and it has its own tile there.');
         await ph.click(/Owner · Marula Heights/);
         await ph.go('payments/statement');
         await say('ph', 'Now everything is Marula Heights: its account, notices, meetings and messages. Nothing from Acacia Gardens is mixed in.');
       }],
       ['And back again', async () => {
         const ph = A('ph');
-        await ph.click({ css: '.cap-chip, .capacity-switch, button.bn-link', text: /./ });
+        await ph.go('auth/profile');
+        await ph.click('Switch to another role');
         await ph.click({ text: /^Owner(?! ·)/ });
         await say('ph', 'Back to Acacia Gardens. The managing agent links a person to a further complex by their cellphone number, after confirming it is the same person.');
       }],
@@ -1211,8 +1213,8 @@ const STORIES = [
         await ph.go('contractor/jobs/tkt_1');
         await say('ph', 'The plumber clocks in when he arrives. His phone’s location is checked against the estate.');
         await ph.click('Demo: I am at the estate');
-        await ph.go('contractor/scorecard');
-        await say('ph', 'Before and after photos are checked, and every contractor has a scorecard – speed, quality, cost and complaints – ranked automatically.');
+        await ph.go('contractor/rating');
+        await say('ph', 'Before and after photos are checked, and the managing agent’s stars for each job stay on the contractor’s profile.');
         await say(null, 'Every role, one estate: what one person does reaches everyone it affects.');
       }],
     ],
@@ -1569,6 +1571,37 @@ const STORIES = [
         const ph = A('ph');
         await ph.go('communication/announcements');
         await say('ph', 'Every resident sees the notice at once. No scrolling through forty unread messages in a WhatsApp group.');
+      }],
+    ],
+  },
+  {
+    id: 'contractortiles', title: 'NEW · The contractor’s six tiles', blurb: 'Quotes and jobs grouped by complex, compliance documents the managing agent approves, and a rating that stays with the contractor.',
+    devices: [{ id: 'ph', role: 'contractor' }, { id: 'lap', role: 'office' }],
+    reset: true,
+    chapters: [
+      ['Only tiles', async () => {
+        const ph = A('ph');
+        await ph.go('');
+        await say('ph', 'Sizwe opens GridKya and sees six large tiles and nothing else. A red number shows where something is waiting.');
+      }],
+      ['Quotes, by complex', async () => {
+        const ph = A('ph');
+        await ph.go('contractor/quotes');
+        await say('ph', 'He works for two complexes. A request to quote is listed under the complex it came from, and he can attach a PDF, Word, Excel or picture file.');
+        await ph.go('contractor/jobs');
+        await say('ph', 'Once the managing agent accepts a quote, the job moves here, to My Jobs.');
+      }],
+      ['Approved before he works', async () => {
+        const ph = A('ph'), lap = A('lap');
+        await ph.go('contractor/documents');
+        await say('ph', 'He uploads his compliance documents, each with a name and an expiry date.');
+        await lap.go('maintenance/contractors');
+        await say('lap', 'The managing agent opens them and approves him. Without approval, or once a document expires, he cannot be asked to quote or be booked.');
+      }],
+      ['His rating', async () => {
+        const ph = A('ph');
+        await ph.go('contractor/rating');
+        await say('ph', 'The managing agent’s stars for each job build his rating, overall and for each kind of work.');
       }],
     ],
   },
