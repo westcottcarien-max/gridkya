@@ -11,6 +11,10 @@
     { "id": "contractor", "label": "Contractor", "status": "ready", "note": "Six tiles – quotes, jobs, progress, invoices, compliance documents and rating, grouped by complex", "story": "contractortiles" }
   ],
   "updates": [
+    {"date": "2026-12-24", "title": "Demo: switch profile from any screen", "items": [
+      "A Demo button at the top of the app switches between all the profiles, for testing and for showing clients",
+      "The managing agent opens at the complex you were in, so a quote or report you just sent is there"
+    ]},
     {"date": "2026-12-24", "title": "Only tiles for tenants, owners, trustees and contractors; six new contractor tiles", "items": [
       "Tenants, owners, trustees and contractors now open to a few large tiles, made for a phone. No side menu. A red number shows where something is waiting",
       "The Utility Watchdog is the first and widest tile for residents",
